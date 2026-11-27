@@ -62,8 +62,8 @@ const fmt = (n) => n.toLocaleString("en-US");
 const big = [
   { v: fmt(u.repositories.totalCount), l: "Public repos" },
   { v: fmt(bytes.size), l: "Languages" },
+  { v: "2", l: "Internships" },
   { v: "6", l: "Systems built" },
-  { v: "2", l: "Competition finals" },
 ];
 
 const langX = 760;

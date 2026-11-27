@@ -35,27 +35,17 @@ function header() {
 <mask id="gridMask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
 <mask id="nameMask"><text x="${W / 2}" y="228" text-anchor="middle" class="u" font-size="84" textLength="1110" lengthAdjust="spacingAndGlyphs" fill="#fff">${name}</text></mask>
 <clipPath id="card"><rect width="${W}" height="${H}" rx="28"/></clipPath>
-<path id="orbit" d="M ${W / 2 - 560} 200 a 560 120 0 1 0 1120 0 a 560 120 0 1 0 -1120 0"/>
 </defs>
 <g clip-path="url(#card)">
   <rect width="${W}" height="${H}" fill="${C.ink}"/>
   <rect width="${W}" height="${H}" fill="url(#grid)" mask="url(#gridMask)"/>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
 
-  <!-- orbit with a travelling light -->
-  <use href="#orbit" fill="none" stroke="url(#chromeH)" stroke-opacity="0.35" stroke-width="1.2"/>
-  <circle r="4" fill="#fff">
-    <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit"/></animateMotion>
-  </circle>
-  <circle r="14" fill="#fff" opacity="0.12">
-    <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion>
-  </circle>
-
   <!-- name in chrome, with a light sweep across the letters -->
   <text x="${W / 2}" y="228" text-anchor="middle" class="u" font-size="84" textLength="1110" lengthAdjust="spacingAndGlyphs" fill="url(#chrome)">${name}</text>
   <rect width="${W}" height="${H}" fill="url(#sheen)" mask="url(#nameMask)"/>
 
-  <text x="${W / 2}" y="292" text-anchor="middle" class="m" font-size="17" letter-spacing="5" fill="${C.silver2}">FULL-STACK ENGINEER  ·  CAIRO, EGYPT</text>
+  <text x="${W / 2}" y="292" text-anchor="middle" class="m" font-size="16" letter-spacing="4" fill="${C.silver2}">FULL-STACK DEVELOPER  ·  NETWORK &amp; CYBERSECURITY STUDENT</text>
 
   <!-- corners -->
   <g fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5">
@@ -64,11 +54,11 @@ function header() {
   </g>
   <circle cx="84" cy="84" r="22" fill="none" stroke="#fff" stroke-opacity="0.3"/>
   <text x="84" y="89.5" text-anchor="middle" class="u" font-size="14" fill="${C.white}">YM</text>
-  <text x="${W - 64}" y="80" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="${C.muted}">ARIIF 2025 FINALIST</text>
-  <text x="${W - 64}" y="102" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="${C.muted}">NASA SPACE APPS 2026</text>
+  <text x="${W - 64}" y="80" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="${C.muted}">CAIRO, EGYPT</text>
+  <text x="${W - 64}" y="102" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="${C.muted}">ON-SITE · HYBRID · REMOTE</text>
   <g>
     <circle cx="70" cy="${H - 78}" r="4" fill="#fff"><animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/></circle>
-    <text x="84" y="${H - 73.5}" class="m" font-size="13" letter-spacing="3" fill="${C.silver2}">WEB · BUSINESS SYSTEMS · ROBOTICS</text>
+    <text x="84" y="${H - 73.5}" class="m" font-size="13" letter-spacing="3" fill="${C.silver2}">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>
   </g>
   <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="27.5" fill="none" stroke="url(#chromeH)" stroke-opacity="0.5" stroke-width="1.5"/>
 </g>
@@ -81,9 +71,9 @@ function typing() {
   const H = 64;
   const size = 20;
   const phrases = [
-    "I build complete systems: web platforms, business software, robots.",
-    "Lately: a campus robot that opens only for its owner's face.",
-    "React · Next.js · Node.js · Laravel · React Native · ESP32",
+    "Full-stack developer: React, Next.js, Node.js, Laravel, React Native.",
+    "Network & cybersecurity student at Elsewedy University of Technology.",
+    "Looking for internships and junior roles. Let's talk.",
   ];
   const cycle = 15;
   const slot = cycle / phrases.length; // seconds per phrase
@@ -153,25 +143,84 @@ ${chips}
 </svg>`;
 }
 
+
+/* ---------------- Experience & education ---------------- */
+function experience() {
+  const W = 1280;
+  const H = 600;
+  const left = [
+    { when: "AUG 2025", role: "Cybersecurity & Network Trainee", org: "Mideast Communication Systems (MCS)", note: "Routing & switching, firewalls, Kali Linux, Nmap, Wireshark." },
+    { when: "JUL 2025", role: "IT & Network Trainee", org: "PETROJET", note: "Network monitoring and security, domain servers, access control." },
+    { when: "OCT 2024 — NOW", role: "Branch Coordinator", org: "Google Developer Student Club, SUTech", note: "Organising the developer community on campus." },
+    { when: "NOV 2024 — NOW", role: "Vice President, Trips Committee", org: "SU TECH Student Union", note: "Planning and running university trips." },
+  ];
+  const x0 = 60;
+  const rows = left
+    .map((e, i) => {
+      const y = 150 + i * 106;
+      return `<circle cx="${x0 + 6}" cy="${y - 5}" r="5" fill="${i < 2 ? "#fff" : "none"}" stroke="#fff" stroke-opacity="0.7"/>
+<text x="${x0 + 28}" y="${y}" class="m" font-size="11" letter-spacing="2" fill="${C.muted}">${esc(e.when)}</text>
+<text x="${x0 + 28}" y="${y + 28}" class="u" font-size="19" fill="url(#chrome)">${esc(e.role.toUpperCase())}</text>
+<text x="${x0 + 28}" y="${y + 52}" class="m" font-size="13.5" fill="${C.white}">${esc(e.org)}</text>
+<text x="${x0 + 28}" y="${y + 74}" class="m" font-size="12.5" fill="${C.silver2}">${esc(e.note)}</text>`;
+    })
+    .join("\n");
+  const rx = 790;
+  const block = (title, y, items) =>
+    `<text x="${rx}" y="${y}" class="m" font-size="12" letter-spacing="2.5" fill="${C.muted}">${title}</text>` +
+    items
+      .map(
+        (it, i) =>
+          `<text x="${rx}" y="${y + 32 + i * 50}" class="m" font-size="14" fill="${C.white}">${esc(it[0])}</text><text x="${rx}" y="${y + 52 + i * 50}" class="m" font-size="12.5" fill="${C.silver2}">${esc(it[1])}</text>`,
+      )
+      .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Experience, education and certifications">
+<defs>
+<style>${fontFaces}</style>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">${chromeStops}</linearGradient>
+<linearGradient id="chromeH" x1="0" y1="0" x2="1" y2="1">${chromeStops}</linearGradient>
+<radialGradient id="glow" cx="0.1" cy="0" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="${W}" height="${H}" rx="22" fill="${C.ink2}"/>
+<rect width="${W}" height="${H}" rx="22" fill="url(#glow)"/>
+<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="21.5" fill="none" stroke="url(#chromeH)" stroke-opacity="0.45" stroke-width="1.5"/>
+<text x="${x0}" y="80" class="m" font-size="12" letter-spacing="2.5" fill="${C.muted}">EXPERIENCE</text>
+<line x1="${x0 + 6}" x2="${x0 + 6}" y1="145" y2="${150 + 3 * 106}" stroke="#fff" stroke-opacity="0.18"/>
+${rows}
+<line x1="${rx - 40}" x2="${rx - 40}" y1="60" y2="${H - 60}" stroke="#fff" stroke-opacity="0.08"/>
+${block("EDUCATION", 80, [
+  ["BTech Computer Science — Network & Cybersecurity", "Elsewedy University of Technology · 2024–2028"],
+  ["Dual-degree certificate", "Amity University Dubai"],
+])}
+${block("CERTIFICATIONS", 270, [
+  ["Cybersecurity Training Program", "Sprints · 2025"],
+  ["ESB: Entrepreneurship & Small Business", "Certiport (Pearson VUE) · 2025"],
+])}
+${block("HIGHLIGHTS", 460, [
+  ["ARIIF 2025 finalist · SU Robo team lead", "NASA Space Apps Cairo 2026 · RootRise"],
+])}
+</svg>`;
+}
+
 const cards = [
   {
     file: "card-surobo.svg",
     index: "01",
-    kind: "Robotics · Full-stack",
+    kind: "Team lead · Full-stack",
     name: "SU Robo",
     badge: "ARIIF 2025 · Final list",
     icon: "robot",
-    line: "Campus delivery robot. Order from the app, it drives itself across campus, and the box opens only for your face.",
+    line: "Led the team that shipped an autonomous campus delivery system: mobile app, live tracking, admin dashboard, face-verified pickup.",
     stack: ["ESP32", "React Native", "Node.js", "Socket.IO", "ArcFace"],
   },
   {
     file: "card-faddanko.svg",
     index: "02",
-    kind: "AgriTech · Data",
-    name: "Faddanko",
-    badge: "NASA Space Apps 2026",
+    kind: "AgriTech · Team of 5",
+    name: "RootRise",
+    badge: "NASA Space Apps Cairo 2026",
     icon: "globe",
-    line: "NASA satellite climate data and the FAO-56 water model, turned into irrigation advice for Egyptian farmers.",
+    line: "Satellite data and AI insights turned into soil, climate, crop and irrigation advice for Egyptian farmers.",
     stack: ["Node.js", "PostgreSQL", "Python", "React", "PWA"],
   },
   {
@@ -196,5 +245,6 @@ const cards = [
 
 writeFileSync("assets/header.svg", header());
 writeFileSync("assets/typing.svg", typing());
+writeFileSync("assets/experience.svg", experience());
 for (const c of cards) writeFileSync(`assets/${c.file}`, card(c));
 console.log("built header, typing and", cards.length, "cards");

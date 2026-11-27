@@ -40,27 +40,17 @@
 <mask id="gridMask"><rect width="1280" height="420" fill="url(#fade)"/></mask>
 <mask id="nameMask"><text x="640" y="228" text-anchor="middle" class="u" font-size="84" textLength="1110" lengthAdjust="spacingAndGlyphs" fill="#fff">YOUSSEF MOHAMED</text></mask>
 <clipPath id="card"><rect width="1280" height="420" rx="28"/></clipPath>
-<path id="orbit" d="M 80 200 a 560 120 0 1 0 1120 0 a 560 120 0 1 0 -1120 0"/>
 </defs>
 <g clip-path="url(#card)">
   <rect width="1280" height="420" fill="#050505"/>
   <rect width="1280" height="420" fill="url(#grid)" mask="url(#gridMask)"/>
   <rect width="1280" height="420" fill="url(#glow)"/>
 
-  <!-- orbit with a travelling light -->
-  <use href="#orbit" fill="none" stroke="url(#chromeH)" stroke-opacity="0.35" stroke-width="1.2"/>
-  <circle r="4" fill="#fff">
-    <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit"/></animateMotion>
-  </circle>
-  <circle r="14" fill="#fff" opacity="0.12">
-    <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion>
-  </circle>
-
   <!-- name in chrome, with a light sweep across the letters -->
   <text x="640" y="228" text-anchor="middle" class="u" font-size="84" textLength="1110" lengthAdjust="spacingAndGlyphs" fill="url(#chrome)">YOUSSEF MOHAMED</text>
   <rect width="1280" height="420" fill="url(#sheen)" mask="url(#nameMask)"/>
 
-  <text x="640" y="292" text-anchor="middle" class="m" font-size="17" letter-spacing="5" fill="#a3a7af">FULL-STACK ENGINEER  ·  CAIRO, EGYPT</text>
+  <text x="640" y="292" text-anchor="middle" class="m" font-size="16" letter-spacing="4" fill="#a3a7af">FULL-STACK DEVELOPER  ·  NETWORK &amp; CYBERSECURITY STUDENT</text>
 
   <!-- corners -->
   <g fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5">
@@ -69,11 +59,11 @@
   </g>
   <circle cx="84" cy="84" r="22" fill="none" stroke="#fff" stroke-opacity="0.3"/>
   <text x="84" y="89.5" text-anchor="middle" class="u" font-size="14" fill="#f6f7f9">YM</text>
-  <text x="1216" y="80" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="#6e717a">ARIIF 2025 FINALIST</text>
-  <text x="1216" y="102" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="#6e717a">NASA SPACE APPS 2026</text>
+  <text x="1216" y="80" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="#6e717a">CAIRO, EGYPT</text>
+  <text x="1216" y="102" text-anchor="end" class="m" font-size="13" letter-spacing="3" fill="#6e717a">ON-SITE · HYBRID · REMOTE</text>
   <g>
     <circle cx="70" cy="342" r="4" fill="#fff"><animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/></circle>
-    <text x="84" y="346.5" class="m" font-size="13" letter-spacing="3" fill="#a3a7af">WEB · BUSINESS SYSTEMS · ROBOTICS</text>
+    <text x="84" y="346.5" class="m" font-size="13" letter-spacing="3" fill="#a3a7af">OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</text>
   </g>
   <rect x="0.75" y="0.75" width="1278.5" height="418.5" rx="27.5" fill="none" stroke="url(#chromeH)" stroke-opacity="0.5" stroke-width="1.5"/>
 </g>
