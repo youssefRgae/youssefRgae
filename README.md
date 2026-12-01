@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youssef-mohamed-dev.vercel.app/#contact"><img src="https://img.shields.io/badge/Start_a_project-%E2%86%92-ff3b2f?style=for-the-badge&labelColor=0a0707" alt="Start a project: opens the contact form" /></a>
   <a href="https://youssef-mohamed-dev.vercel.app"><img src="https://img.shields.io/badge/Portfolio-youssef--mohamed--dev.vercel.app-ff3b2f?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0a0707" alt="Portfolio: youssef-mohamed-dev.vercel.app" /></a>
   <a href="https://www.linkedin.com/in/youssefmohamed98/"><img src="https://img.shields.io/badge/LinkedIn-Connect-120d0c?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0a0707" alt="Connect on LinkedIn" /></a>
   <a href="mailto:ym669756@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-120d0c?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0a0707" alt="Email me" /></a>
