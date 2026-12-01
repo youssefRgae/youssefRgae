@@ -1,7 +1,7 @@
 // Draws assets/stats.svg from the GitHub GraphQL API. Runs daily in Actions (see .github/workflows/stats.yml).
 // Local run: GH_TOKEN=$(gh auth token) node scripts/stats.mjs
 import { writeFileSync } from "node:fs";
-import { C, chromeStops, esc, fontFaces } from "./lib.mjs";
+import { C, cardFrame, esc, fontFaces, nameStops } from "./lib.mjs";
 
 const login = process.env.PROFILE_LOGIN || "youssefRgae";
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -63,7 +63,7 @@ const big = [
   { v: fmt(u.repositories.totalCount), l: "Public repos" },
   { v: fmt(bytes.size), l: "Languages" },
   { v: "2", l: "Internships" },
-  { v: "6", l: "Systems built" },
+  { v: "7", l: "Projects shipped" },
 ];
 
 const langX = 760;
@@ -71,7 +71,7 @@ let acc = 0;
 const langBar = langs
   .map((l, i) => {
     const w = (W - 36 - langX) * l.p;
-    const shade = ["#f6f7f9", "#c9ccd2", "#a3a7af", "#7d818a", "#55585f"][i];
+    const shade = ["#ff3b2f", "#ff7a6e", "#ffb3aa", "#c9b3ad", "#8f7c77"][i];
     const g = `<rect x="${(langX + acc).toFixed(1)}" y="84" width="${Math.max(0, w - 2).toFixed(1)}" height="10" rx="5" fill="${shade}"/>`;
     acc += w;
     return g;
@@ -79,7 +79,7 @@ const langBar = langs
   .join("");
 const langRows = langs
   .map((l, i) => {
-    const shade = ["#f6f7f9", "#c9ccd2", "#a3a7af", "#7d818a", "#55585f"][i];
+    const shade = ["#ff3b2f", "#ff7a6e", "#ffb3aa", "#c9b3ad", "#8f7c77"][i];
     const y = 128 + i * 26;
     return `<circle cx="${langX + 5}" cy="${y - 4}" r="4" fill="${shade}"/><text x="${langX + 18}" y="${y}" class="m" font-size="13" fill="${C.silver}">${esc(l.n)}</text><text x="${W - 36}" y="${y}" text-anchor="end" class="m" font-size="13" fill="${C.muted}">${(l.p * 100).toFixed(1)}%</text>`;
   })
@@ -88,24 +88,19 @@ const langRows = langs
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${fmt(total)} contributions in the last year, longest streak ${longest} days">
 <defs>
 <style>${fontFaces}</style>
-<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">${chromeStops}</linearGradient>
-<linearGradient id="chromeH" x1="0" y1="0" x2="1" y2="1">${chromeStops}</linearGradient>
-<radialGradient id="glow" cx="0.2" cy="0" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="${W}" height="${H}" rx="22" fill="${C.ink2}"/>
-<rect width="${W}" height="${H}" rx="22" fill="url(#glow)"/>
-<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="21.5" fill="none" stroke="url(#chromeH)" stroke-opacity="0.45" stroke-width="1.5"/>
-<text x="36" y="52" class="m" font-size="12" letter-spacing="2.5" fill="${C.muted}">AT A GLANCE  ·  UPDATED DAILY</text>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">${nameStops}</linearGradient>
+${cardFrame(W, H, { cx: 0.15, cy: 0 })}
+<text x="36" y="52" class="m" font-size="12" letter-spacing="2.5" fill="${C.accent}">AT A GLANCE  ·  UPDATED DAILY</text>
 ${big
   .map(
     (b, i) =>
-      `<text x="${36 + i * 175}" y="132" class="u" font-size="40" fill="url(#chrome)">${b.v}</text><text x="${36 + i * 175}" y="160" class="m" font-size="11" letter-spacing="0.6" fill="${C.muted}">${esc(b.l.toUpperCase())}</text>`,
+      `<text x="${36 + i * 175}" y="132" class="a" font-size="52" fill="url(#chrome)">${b.v}</text><text x="${36 + i * 175}" y="160" class="m" font-size="11" letter-spacing="0.6" fill="${C.muted}">${esc(b.l.toUpperCase())}</text>`,
   )
   .join("")}
-<text x="${langX}" y="52" class="m" font-size="12" letter-spacing="2.5" fill="${C.muted}">TOP LANGUAGES · PUBLIC REPOS</text>
+<text x="${langX}" y="52" class="m" font-size="12" letter-spacing="2.5" fill="${C.accent}">TOP LANGUAGES · PUBLIC REPOS</text>
 ${langBar}
 ${langRows}
-<text x="36" y="${H - 44}" class="m" font-size="13" fill="${C.silver2}">Currently building: Eduverse CRM (React 19, Express 5, PostgreSQL)</text>
+<text x="36" y="${H - 44}" class="e" font-size="15" fill="${C.silver2}">Full portfolio, case studies and contact: <tspan fill="${C.accent}">youssef-mohamed-dev.vercel.app</tspan></text>
 </svg>`;
 
 writeFileSync("assets/stats.svg", svg);
