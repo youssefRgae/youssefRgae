@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youssef-mohamed-dev.vercel.app"><img src="https://img.shields.io/badge/Portfolio-youssef--mohamed--dev.vercel.app-ff3b2f?style=for-the-badge&logo=vercel&logoColor=white&labelColor=000000" alt="Portfolio: youssef-mohamed-dev.vercel.app" /></a>
   <a href="https://www.linkedin.com/in/youssefmohamed98/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0b0b0c?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=000000" alt="Connect on LinkedIn" /></a>
   <img src="https://img.shields.io/badge/Open_to-Internships_%26_junior_roles-0b0b0c?style=for-the-badge&labelColor=000000" alt="Open to internships and junior roles" />
   <img src="https://img.shields.io/badge/Based_in-Cairo,_Egypt-0b0b0c?style=for-the-badge&labelColor=000000" alt="Based in Cairo, Egypt" />
